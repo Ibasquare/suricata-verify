@@ -1,0 +1,15 @@
+requires:
+  min-version: 9
+
+pcap: ../goose-eve-01/input.pcap
+
+args:
+  - -k none
+
+checks:
+  - stats:
+      decoder.ethernet: 5
+      decoder.vlan: 4
+      decoder.goose: 5
+      decoder.unknown_ethertype: 0
+      decoder.invalid: 0

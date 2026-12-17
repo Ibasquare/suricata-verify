@@ -1,0 +1,2 @@
+# A known control block sent from another source address.
+alert ether any any -> any any (msg:"GOOSE control block from an unexpected address"; goose.gocbref; content:"IED1CTRL/LLN0$GO$gcb01"; bsize:22; ether.hdr; content:!"|02 30 a7 00 00 01|"; offset:6; depth:6; sid:1;)

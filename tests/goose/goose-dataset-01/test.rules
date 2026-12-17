@@ -1,0 +1,1 @@
+alert ether any any -> any any (msg:"GOOSE control block not in the list"; goose.gocbref; dataset:isnotset,goose-gocbref,type string,load gocbref.lst; sid:1;)

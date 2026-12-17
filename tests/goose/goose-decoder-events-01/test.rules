@@ -1,0 +1,5 @@
+alert pkthdr any any -> any any (msg:"GOOSE packet too small"; decode-event:goose.pkt_too_small; sid:1;)
+alert pkthdr any any -> any any (msg:"GOOSE invalid length"; decode-event:goose.invalid_length; sid:2;)
+alert pkthdr any any -> any any (msg:"GOOSE invalid PDU"; decode-event:goose.invalid_pdu; sid:3;)
+alert pkthdr any any -> any any (msg:"GOOSE unsupported PDU"; decode-event:goose.unsupported_pdu; sid:4;)
+alert pkthdr any any -> any any (msg:"GOOSE data set entries mismatch"; decode-event:goose.dataset_entries_mismatch; sid:5;)

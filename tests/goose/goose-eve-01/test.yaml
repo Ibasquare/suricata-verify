@@ -1,0 +1,74 @@
+requires:
+  min-version: 9
+
+args:
+  - -k none
+
+checks:
+  - filter:
+      count: 5
+      match:
+        event_type: goose
+  - filter:
+      count: 1
+      match:
+        event_type: goose
+        pcap_cnt: 1
+        goose.src_mac: 02:30:a7:00:00:01
+        goose.dest_mac: 01:0c:cd:01:00:01
+        goose.appid: 4097
+        goose.length: 117
+        goose.header_simulation: false
+        goose.gocbref: IED1CTRL/LLN0$GO$gcb01
+        goose.time_allowed_to_live: 2000
+        goose.datset: IED1CTRL/LLN0$DS_Trip
+        goose.goid: IED1_Trip
+        goose.t: "2026-12-17T10:00:00.500000+0000"
+        goose.t_quality.clock_not_synchronized: false
+        goose.t_quality.time_accuracy: 10
+        goose.stnum: 1
+        goose.sqnum: 0
+        goose.simulation: false
+        goose.confrev: 1
+        goose.ndscom: false
+        goose.num_dataset_entries: 3
+        goose.data[0].boolean: false
+        goose.data[1].bit_string: "0000000000000"
+        goose.data[2].utc_time: "2026-12-17T10:00:00.500000+0000"
+  - filter:
+      count: 1
+      match:
+        event_type: goose
+        pcap_cnt: 4
+        goose.stnum: 2
+        goose.sqnum: 0
+        goose.t: "2026-12-17T10:00:00.750000+0000"
+        goose.data[0].boolean: true
+  - filter:
+      count: 1
+      match:
+        event_type: goose
+        pcap_cnt: 5
+        goose.appid: 2
+        goose.header_simulation: true
+        goose.reserved1: 32768
+        goose.gocbref: IED2MEAS/LLN0$GO$gcb02
+        goose.stnum: 7
+        goose.sqnum: 12
+        goose.simulation: true
+        goose.confrev: 3
+        goose.ndscom: true
+        goose.num_dataset_entries: 5
+        goose.data[0].structure[0].floating_point: 50
+        goose.data[0].structure[1].bit_string: "0000000000000"
+        goose.data[1].integer: -42
+        goose.data[2].unsigned: 4000000000
+        goose.data[3].visible_string: open
+        goose.data[4].array[0].boolean: true
+        goose.data[4].array[1].boolean: false
+  - filter:
+      count: 1
+      match:
+        event_type: goose
+        pcap_cnt: 5
+        not-has-key: goose.goid

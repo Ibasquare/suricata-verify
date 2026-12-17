@@ -1,0 +1,73 @@
+requires:
+  min-version: 9
+
+args:
+  - -k none
+
+checks:
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        pcap_cnt: 1
+        alert.signature_id: 1
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        pcap_cnt: 2
+        alert.signature_id: 2
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        pcap_cnt: 3
+        alert.signature_id: 2
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        pcap_cnt: 4
+        alert.signature_id: 3
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        pcap_cnt: 5
+        alert.signature_id: 5
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        pcap_cnt: 6
+        alert.signature_id: 4
+  - filter:
+      count: 6
+      match:
+        event_type: alert
+  # The packets with a valid header are logged, the PDU only when valid.
+  - filter:
+      count: 4
+      match:
+        event_type: goose
+  - filter:
+      count: 1
+      match:
+        event_type: goose
+        pcap_cnt: 4
+        goose.appid: 4097
+        not-has-key: goose.gocbref
+  - filter:
+      count: 1
+      match:
+        event_type: goose
+        pcap_cnt: 5
+        goose.num_dataset_entries: 5
+  - stats:
+      decoder.goose: 7
+      decoder.invalid: 4
+      decoder.event.goose.pkt_too_small: 1
+      decoder.event.goose.invalid_length: 2
+      decoder.event.goose.invalid_pdu: 1
+      decoder.event.goose.unsupported_pdu: 1
+      decoder.event.goose.dataset_entries_mismatch: 1

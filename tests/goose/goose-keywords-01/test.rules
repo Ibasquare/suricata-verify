@@ -1,0 +1,8 @@
+alert ether any any -> any any (msg:"gocbref"; goose.gocbref; content:"IED1CTRL/LLN0$GO$gcb01"; bsize:22; sid:1;)
+alert ether any any -> any any (msg:"datset"; goose.datset; content:"$DS_Meas"; endswith; sid:2;)
+alert ether any any -> any any (msg:"goid"; goose.goid; content:"IED1_Trip"; sid:3;)
+alert ether any any -> any any (msg:"appid"; goose.appid:2; sid:4;)
+alert ether any any -> any any (msg:"stnum"; goose.stnum:>1; sid:5;)
+alert ether any any -> any any (msg:"sqnum"; goose.sqnum:>=1; goose.sqnum:<=2; sid:6;)
+alert ether any any -> any any (msg:"state change"; goose.gocbref; content:"IED1CTRL"; startswith; goose.stnum:>1; goose.sqnum:0; sid:7;)
+alert ether any any -> any any (msg:"no match"; goose.gocbref; content:"IED9"; sid:8;)

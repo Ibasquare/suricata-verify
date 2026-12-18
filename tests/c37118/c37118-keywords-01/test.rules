@@ -1,0 +1,8 @@
+alert c37118 any any -> any any (msg:"CFG-3"; c37118.frame_type:cfg3; sid:1;)
+alert c37118 any any -> any any (msg:"data of PMU 7103"; c37118.idcode:7103; c37118.frame_type:data; sid:2;)
+alert c37118 any any -> any any (msg:"second PMU of a frame without valid data"; c37118.stat:&0xc000=0x8000,1; sid:3;)
+alert c37118 any any -> any any (msg:"station B"; c37118.station_name; content:"POSTE B"; sid:4;)
+alert c37118 any any -> any any (msg:"station B in a CFG-3"; c37118.station_name; content:"POSTE B"; c37118.frame_type:cfg3; sid:5;)
+alert c37118 any any -> any any (msg:"PMU stream"; c37118.idcode:>7100; sid:6;)
+alert c37118 any any -> any any (msg:"time source lost"; c37118.stat:&0x2000=0x2000; sid:7;)
+alert c37118 any any -> any any (msg:"every PMU of a frame good"; c37118.stat:&0xc000=0,all; c37118.idcode:7000; sid:8;)

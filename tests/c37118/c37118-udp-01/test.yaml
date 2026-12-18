@@ -1,0 +1,93 @@
+requires:
+  min-version: 9
+
+args:
+  - -k none
+
+checks:
+  - filter:
+      count: 4
+      match:
+        event_type: flow
+        proto: UDP
+        app_proto: c37118
+  - filter:
+      count: 24
+      match:
+        event_type: c37118
+  - filter:
+      count: 3
+      match:
+        event_type: c37118
+        dest_port: 4712
+        c37118.frame_type: cfg2
+  - filter:
+      count: 1
+      match:
+        event_type: c37118
+        c37118.frame_type: cfg2
+        c37118.pmus[0].station: POSTE C 225
+        c37118.pmus[0].format.phasors: integer
+        c37118.pmus[0].format.frequency: integer
+  # The PDC's CFG-3, with the fields that CFG-2 does not have.
+  - filter:
+      count: 1
+      match:
+        event_type: c37118
+        dest_port: 4713
+        c37118.frame_type: cfg3
+        c37118.idcode: 7000
+        c37118.time_base: 1000000
+        c37118.pmus[0].station: POSTE A 400
+        c37118.pmus[0].global_pmu_id: 101112131415161718191a1b1c1d1e1f
+        c37118.pmus[0].latitude: 48.7
+        c37118.pmus[0].longitude: 2.1
+        c37118.pmus[0].elevation: 90
+        c37118.pmus[0].service_class: M
+        c37118.pmus[1].station: POSTE B 400
+        c37118.pmus[1].idcode: 7102
+        c37118.pmus[1].latitude: 45.75
+  - filter:
+      count: 5
+      match:
+        event_type: c37118
+        c37118.frame_type: data
+        c37118.idcode: 7102
+        c37118.pmus[0].phasors[0].magnitude: 231000
+        c37118.pmus[0].phasors[0].angle: -0.20943952
+  # Integer values: FREQ is the deviation from 50 Hz in mHz and DFREQ
+  # the ROCOF times 100.
+  - filter:
+      count: 5
+      match:
+        event_type: c37118
+        c37118.frame_type: data
+        c37118.idcode: 7103
+        c37118.pmus[0].phasors[0].magnitude: 14000
+        c37118.pmus[0].phasors[0].angle: -5236
+        c37118.pmus[0].frequency: 49.985
+        c37118.pmus[0].rocof: 0.03
+  # Concentrated data frames, decoded with the CFG-3.
+  - filter:
+      count: 5
+      match:
+        event_type: c37118
+        dest_port: 4713
+        c37118.frame_type: data
+        c37118.pmus[0].idcode: 7101
+        c37118.pmus[1].idcode: 7102
+  - filter:
+      count: 1
+      match:
+        event_type: c37118
+        dest_port: 4713
+        c37118.fracsec: 400000
+        c37118.pmus[0].frequency: 49.996
+  # PMU B is missing from the last two.
+  - filter:
+      count: 2
+      match:
+        event_type: c37118
+        dest_port: 4713
+        c37118.pmus[1].stat.data_error: test_mode
+        c37118.pmus[1].stat.value: 32768

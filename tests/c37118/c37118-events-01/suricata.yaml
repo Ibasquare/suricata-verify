@@ -1,0 +1,25 @@
+%YAML 1.1
+---
+
+outputs:
+  - eve-log:
+      enabled: yes
+      filetype: regular
+      filename: eve.json
+      types:
+        - alert
+        - anomaly
+        - c37118
+        - flow
+        - stats
+
+app-layer:
+  protocols:
+    c37118:
+      enabled: yes
+      tcp:
+        detection-ports:
+          dp: 4712
+      udp:
+        detection-ports:
+          dp: 4712, 4713

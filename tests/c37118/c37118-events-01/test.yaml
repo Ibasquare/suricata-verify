@@ -1,0 +1,101 @@
+requires:
+  min-version: 9
+
+args:
+  - -k none
+
+checks:
+  - filter:
+      count: 1
+      match:
+        event_type: flow
+        proto: TCP
+        app_proto: c37118
+  - filter:
+      count: 1
+      match:
+        event_type: flow
+        proto: UDP
+        app_proto: c37118
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        alert.signature_id: 1
+        c37118.invalid_data: 160301000568656c6c6f
+  - filter:
+      count: 2
+      match:
+        event_type: alert
+        alert.signature_id: 2
+  - filter:
+      count: 1
+      match:
+        event_type: c37118
+        c37118.invalid_data: aa02000c1c85000000000000
+  - filter:
+      count: 1
+      match:
+        event_type: c37118
+        c37118.invalid_data: aa0200221c856b250420000000000000
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        alert.signature_id: 3
+        c37118.frame_type: reserved
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        alert.signature_id: 4
+        c37118.frame_type: command
+        c37118.command: transmission_on
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        alert.signature_id: 5
+        c37118.frame_type: cfg2
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        alert.signature_id: 6
+        c37118.frame_type: data
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        alert.signature_id: 7
+        c37118.command: reserved
+        c37118.command_code: 7
+  - filter:
+      count: 8
+      match:
+        event_type: anomaly
+        anomaly.type: applayer
+        anomaly.layer: proto_parser
+  # The frames between the errors are still logged.
+  - filter:
+      count: 1
+      match:
+        event_type: c37118
+        c37118.frame_type: data
+        c37118.idcode: 7201
+        c37118.pmus[0].frequency: 50
+  # A data frame of a stream whose configuration is not seen: only STAT.
+  - filter:
+      count: 2
+      match:
+        event_type: c37118
+        c37118.idcode: 7301
+        c37118.frame_type: data
+        has-key: c37118.stat
+        not-has-key: c37118.pmus
+  - filter:
+      count: 1
+      match:
+        event_type: c37118
+        c37118.idcode: 7301
+        c37118.stat.pmu_sync: false

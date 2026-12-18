@@ -1,0 +1,7 @@
+alert c37118 any any -> any any (msg:"invalid SYNC"; app-layer-event:c37118.invalid_sync; sid:1;)
+alert c37118 any any -> any any (msg:"invalid frame size"; app-layer-event:c37118.invalid_frame_size; sid:2;)
+alert c37118 any any -> any any (msg:"unknown frame type"; app-layer-event:c37118.unknown_frame_type; sid:3;)
+alert c37118 any any -> any any (msg:"checksum mismatch"; app-layer-event:c37118.checksum_mismatch; sid:4;)
+alert c37118 any any -> any any (msg:"malformed frame"; app-layer-event:c37118.malformed_frame; sid:5;)
+alert c37118 any any -> any any (msg:"data size mismatch"; app-layer-event:c37118.data_size_mismatch; sid:6;)
+alert c37118 any any -> any any (msg:"unknown command"; app-layer-event:c37118.unknown_command; sid:7;)

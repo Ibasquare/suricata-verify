@@ -1,0 +1,97 @@
+requires:
+  min-version: 9
+
+args:
+  - -k none
+
+checks:
+  - filter:
+      count: 2
+      match:
+        event_type: flow
+        app_proto: c37118
+  - filter:
+      count: 35
+      match:
+        event_type: c37118
+  - filter:
+      count: 1
+      match:
+        event_type: c37118
+        c37118.command: send_cfg1
+  - filter:
+      count: 2
+      match:
+        event_type: c37118
+        c37118.frame_type: header
+  - filter:
+      count: 1
+      match:
+        event_type: c37118
+        c37118.header: "PMU of the north substation, 400 kV bus"
+  - filter:
+      count: 1
+      match:
+        event_type: c37118
+        c37118.frame_type: cfg2
+        c37118.pmus[0].station: SUBST NORD 400
+        c37118.pmus[0].format.phasor_notation: polar
+        c37118.pmus[0].format.phasors: float
+        c37118.pmus[0].phasor_names[2]: VC
+        c37118.pmus[0].analog_names[0]: P_LINE1
+        c37118.pmus[0].nominal_frequency: 50
+        c37118.pmus[0].cfgcnt: 3
+        c37118.data_rate: 10
+  - filter:
+      count: 2
+      match:
+        event_type: c37118
+        c37118.frame_type: cfg2
+        c37118.pmus[0].station: Station A
+        c37118.pmus[0].format.phasor_notation: rectangular
+        c37118.pmus[0].format.phasors: integer
+        c37118.pmus[0].phasor_names[3]: I1
+        c37118.pmus[0].digital_words: 1
+        c37118.pmus[0].nominal_frequency: 60
+        c37118.pmus[0].cfgcnt: 22
+  # The data frames of the PMU of C37.118.2 Annex D.
+  - filter:
+      count: 10
+      match:
+        event_type: c37118
+        c37118.frame_type: data
+        c37118.pmus[0].idcode: 7734
+        c37118.pmus[0].phasors[0].real: 14635
+        c37118.pmus[0].phasors[0].imaginary: 0
+        c37118.pmus[0].frequency: 62.5
+        c37118.pmus[0].analogs[2]: 10000
+        c37118.pmus[0].digitals[0]: 15378
+  - filter:
+      count: 11
+      match:
+        event_type: c37118
+        c37118.frame_type: data
+        c37118.pmus[0].idcode: 1410
+        c37118.pmus[0].phasors[1].magnitude: 231000
+        c37118.pmus[0].analogs[0]: 412.5
+        c37118.pmus[0].digitals[0]: 3
+        c37118.pmus[0].rocof: 0.02
+  - filter:
+      count: 1
+      match:
+        event_type: c37118
+        c37118.pmus[0].idcode: 1410
+        c37118.pmus[0].frequency: 50.01
+  # The PMU loses its time source after the seventh frame.
+  - filter:
+      count: 4
+      match:
+        event_type: c37118
+        c37118.pmus[0].idcode: 1410
+        c37118.pmus[0].stat.pmu_sync: false
+        c37118.pmus[0].stat.time_quality: 4
+  - filter:
+      count: 2
+      match:
+        event_type: c37118
+        c37118.command: transmission_off

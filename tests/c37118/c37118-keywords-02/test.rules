@@ -1,0 +1,7 @@
+alert c37118 any any -> any 4712 (msg:"CFG-1 asked"; c37118.command:send_cfg1; sid:1;)
+alert c37118 any any -> any 4712 (msg:"transmission on"; c37118.command:transmission_on; sid:2;)
+alert c37118 any 4712 -> any any (msg:"header"; c37118.header; content:"north substation"; sid:3;)
+alert c37118 any 4712 -> any any (msg:"time source lost"; c37118.stat:&0x2000=0x2000; sid:4;)
+alert c37118 any any -> any any (msg:"commands of PDC 7"; c37118.frame_type:command; c37118.idcode:7; sid:5;)
+alert c37118 any any -> any any (msg:"user designated command"; c37118.command:0x0100-0x0fff; sid:6;)
+alert c37118 any any -> any any (msg:"station A"; c37118.station_name; content:"Station A"; bsize:9; sid:7;)

@@ -1,0 +1,88 @@
+requires:
+  min-version: 9
+
+args:
+  - -k none
+
+checks:
+  - filter:
+      count: 7
+      match:
+        event_type: ptp
+  - filter:
+      count: 1
+      match:
+        event_type: ptp
+        pcap_cnt: 1
+        ptp.src_mac: 02:1b:19:00:00:aa
+        ptp.dest_mac: 01:1b:19:00:00:00
+        ptp.message_type: announce
+        ptp.version: 2
+        ptp.minor_version: 0
+        ptp.length: 86
+        ptp.domain: 0
+        ptp.flags.__len: 4
+        ptp.flags[0]: current_utc_offset_valid
+        ptp.flags[1]: ptp_timescale
+        ptp.flags[2]: time_traceable
+        ptp.flags[3]: two_step
+        ptp.source_port_identity.clock_identity: 02:1b:19:ff:fe:00:00:aa
+        ptp.source_port_identity.port_number: 1
+        ptp.sequence_id: 1
+        ptp.origin_timestamp.seconds: 1797588037
+        ptp.current_utc_offset: 37
+        ptp.grandmaster_identity: 02:1b:19:ff:fe:00:00:aa
+        ptp.priority1: 128
+        ptp.priority2: 128
+        ptp.clock_class: 6
+        ptp.clock_accuracy: 33
+        ptp.offset_scaled_log_variance: 20061
+        ptp.steps_removed: 0
+        ptp.time_source: gnss
+        ptp.tlvs.__len: 1
+        ptp.tlvs[0].type: organization_extension
+        ptp.tlvs[0].type_code: 3
+        ptp.tlvs[0].length: 18
+        ptp.tlvs[0].organization_id: 1c129d
+        ptp.tlvs[0].organization_subtype: "000002"
+  - filter:
+      count: 1
+      match:
+        event_type: ptp
+        pcap_cnt: 3
+        ptp.message_type: follow_up
+        ptp.correction_ns: 1.5
+        ptp.precise_origin_timestamp.seconds: 1797588037
+        ptp.precise_origin_timestamp.nanoseconds: 123456789
+  - filter:
+      count: 1
+      match:
+        event_type: ptp
+        pcap_cnt: 5
+        ptp.message_type: delay_resp
+        ptp.receive_timestamp.nanoseconds: 250000
+        ptp.requesting_port_identity.clock_identity: 02:1b:19:ff:fe:00:00:bb
+        ptp.requesting_port_identity.port_number: 1
+  - filter:
+      count: 1
+      match:
+        event_type: ptp
+        pcap_cnt: 6
+        ptp.message_type: signaling
+        ptp.target_port_identity.clock_identity: ff:ff:ff:ff:ff:ff:ff:ff
+        ptp.target_port_identity.port_number: 65535
+        ptp.tlvs[0].type: request_unicast_transmission
+        ptp.tlvs[0].length: 6
+  - filter:
+      count: 1
+      match:
+        event_type: ptp
+        pcap_cnt: 7
+        ptp.message_type: sync
+        ptp.version: 2
+        ptp.minor_version: 1
+        ptp.sequence_id: 4
+  - stats:
+      decoder.ptp: 7
+      decoder.vlan: 1
+      decoder.invalid: 0

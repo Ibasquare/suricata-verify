@@ -1,0 +1,99 @@
+requires:
+  min-version: 9
+
+args:
+  - -k none
+
+checks:
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        pcap_cnt: 1
+        alert.signature_id: 1
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        pcap_cnt: 2
+        alert.signature_id: 2
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        pcap_cnt: 3
+        alert.signature_id: 2
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        pcap_cnt: 4
+        alert.signature_id: 3
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        pcap_cnt: 5
+        alert.signature_id: 4
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        pcap_cnt: 6
+        alert.signature_id: 5
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        pcap_cnt: 7
+        alert.signature_id: 5
+  - filter:
+      count: 7
+      match:
+        event_type: alert
+  # The messages with a valid length are logged: the header only when
+  # the body or the TLVs cannot be read.
+  - filter:
+      count: 5
+      match:
+        event_type: ptp
+  - filter:
+      count: 1
+      match:
+        event_type: ptp
+        pcap_cnt: 4
+        ptp.version: 1
+  - filter:
+      count: 1
+      match:
+        event_type: ptp
+        pcap_cnt: 5
+        ptp.message_type: reserved
+  - filter:
+      count: 1
+      match:
+        event_type: ptp
+        pcap_cnt: 6
+        ptp.message_type: announce
+        ptp.length: 44
+  - filter:
+      count: 0
+      match:
+        event_type: ptp
+        pcap_cnt: 6
+        ptp.grandmaster_identity: 02:1b:19:ff:fe:00:00:aa
+  - filter:
+      count: 1
+      match:
+        event_type: ptp
+        pcap_cnt: 8
+        ptp.message_type: sync
+        ptp.sequence_id: 17
+  - stats:
+      decoder.ptp: 8
+      decoder.invalid: 5
+      decoder.event.ptp.pkt_too_small: 1
+      decoder.event.ptp.invalid_length: 2
+      decoder.event.ptp.unsupported_version: 1
+      decoder.event.ptp.unknown_message_type: 1
+      decoder.event.ptp.invalid_message: 2

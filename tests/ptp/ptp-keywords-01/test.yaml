@@ -1,0 +1,70 @@
+requires:
+  min-version: 9
+
+args:
+  - -k none
+
+checks:
+  # The Announce messages of the clock with priority1 1.
+  - filter:
+      count: 5
+      match:
+        event_type: alert
+        alert.signature_id: 1
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        alert.signature_id: 1
+        pcap_cnt: 168
+  # The Announce messages of the grandmaster after it lost its
+  # reference: clock class 7, internal oscillator.
+  - filter:
+      count: 9
+      match:
+        event_type: alert
+        alert.signature_id: 2
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        alert.signature_id: 2
+        pcap_cnt: 94
+  - filter:
+      count: 9
+      match:
+        event_type: alert
+        alert.signature_id: 5
+  # Three requests and three responses.
+  - filter:
+      count: 6
+      match:
+        event_type: alert
+        alert.signature_id: 3
+  - filter:
+      count: 5
+      match:
+        event_type: alert
+        alert.signature_id: 4
+  # Time not traceable: the grandmaster after it lost its reference, and
+  # the clock with priority1 1.
+  - filter:
+      count: 14
+      match:
+        event_type: alert
+        alert.signature_id: 6
+  - filter:
+      count: 34
+      match:
+        event_type: alert
+        alert.signature_id: 7
+  - filter:
+      count: 0
+      match:
+        event_type: alert
+        alert.signature_id: 8
+  - filter:
+      count: 0
+      match:
+        event_type: alert
+        alert.signature_id: 9

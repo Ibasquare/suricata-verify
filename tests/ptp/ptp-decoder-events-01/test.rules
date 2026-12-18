@@ -1,0 +1,5 @@
+alert pkthdr any any -> any any (msg:"PTP packet too small"; decode-event:ptp.pkt_too_small; sid:1;)
+alert pkthdr any any -> any any (msg:"PTP invalid length"; decode-event:ptp.invalid_length; sid:2;)
+alert pkthdr any any -> any any (msg:"PTP unsupported version"; decode-event:ptp.unsupported_version; sid:3;)
+alert pkthdr any any -> any any (msg:"PTP unknown message type"; decode-event:ptp.unknown_message_type; sid:4;)
+alert pkthdr any any -> any any (msg:"PTP invalid message"; decode-event:ptp.invalid_message; sid:5;)

@@ -1,0 +1,169 @@
+requires:
+  min-version: 9
+
+args:
+  - -k none
+
+checks:
+  - filter:
+      count: 27
+      match:
+        event_type: mms
+  - filter:
+      count: 1
+      match:
+        event_type: mms
+        src_port: 49152
+        mms.session.type: connect
+        mms.acse.type: aarq
+        mms.acse.called_ap_title: "1.3.9999.1.2"
+        mms.acse.called_ae_qualifier: 2
+        mms.acse.calling_ap_title: "1.3.9999.1.1"
+        mms.acse.calling_ae_qualifier: 1
+        mms.acse.mechanism_name: "2.2.3.1"
+        mms.acse.authentication: true
+        mms.pdu_type: initiate_request
+        mms.initiate.local_detail: 32000
+  # The password is never logged.
+  - filter:
+      count: 0
+      match:
+        event_type: mms
+        mms.acse.authentication_value: tase2-secret
+  - filter:
+      count: 1
+      match:
+        event_type: mms
+        src_port: 102
+        dest_port: 49152
+        mms.session.type: accept
+        mms.presentation.responding_selector: "00000001"
+        mms.acse.result: accepted
+        mms.acse.responding_ap_title: "1.3.9999.1.2"
+  - filter:
+      count: 1
+      match:
+        event_type: mms
+        mms.invoke_id: 1
+        mms.service: read
+        mms.variables[0].vmd: TASE2_Version
+        mms.variables[1].vmd: Supported_Features
+        mms.application: tase2
+  - filter:
+      count: 1
+      match:
+        event_type: mms
+        src_port: 102
+        mms.invoke_id: 1
+        mms.results[0].structure[0].integer: 2000
+        mms.results[1].bit_string: "111110000000"
+  - filter:
+      count: 1
+      match:
+        event_type: mms
+        mms.service: get_name_list
+        mms.object_class: named_variable
+        mms.object_scope: domain
+        mms.scope_domain: BT_CC_A
+  - filter:
+      count: 1
+      match:
+        event_type: mms
+        mms.service: get_name_list
+        mms.identifiers.__len: 4
+        mms.identifiers[0]: Bilateral_Table_ID
+        mms.more_follows: false
+  - filter:
+      count: 1
+      match:
+        event_type: mms
+        src_port: 102
+        mms.invoke_id: 3
+        mms.results[0].visible_string: BLT_CC_A_2026
+        mms.results[1].failure: object_non_existent
+  - filter:
+      count: 1
+      match:
+        event_type: mms
+        mms.service: define_named_variable_list
+        mms.variable_lists[0].domain: BT_CC_A
+        mms.variable_lists[0].item: DS_LINES
+        mms.variables.__len: 2
+  - filter:
+      count: 1
+      match:
+        event_type: mms
+        src_port: 49152
+        mms.service: write
+        mms.variables[0].item: DSTrans1
+        mms.data[0].structure[0].structure[2].visible_string: DS_LINES
+  - filter:
+      count: 1
+      match:
+        event_type: mms
+        src_port: 102
+        mms.service: write
+        mms.write_results[0]: success
+  - filter:
+      count: 2
+      match:
+        event_type: mms
+        src_port: 102
+        mms.pdu_type: unconfirmed
+        mms.service: information_report
+        mms.variables[0].vmd: Transfer_Set_Name
+        mms.variables[3].item: LINE_101_P
+  - filter:
+      count: 1
+      match:
+        event_type: mms
+        mms.service: information_report
+        mms.results[3].floating_point: 412.5
+  - filter:
+      count: 1
+      match:
+        event_type: mms
+        mms.pdu_type: conclude_request
+  - filter:
+      count: 1
+      match:
+        event_type: mms
+        mms.session.type: finish
+        mms.acse.type: rlrq
+  - filter:
+      count: 1
+      match:
+        event_type: mms
+        mms.session.type: disconnect
+        mms.acse.type: rlre
+  # The second association is refused, then aborted.
+  - filter:
+      count: 1
+      match:
+        event_type: mms
+        src_port: 102
+        dest_port: 49153
+        mms.session.type: refuse
+        mms.session.reason: 2
+        mms.acse.type: aare
+        mms.acse.result: rejected_permanent
+  - filter:
+      count: 1
+      match:
+        event_type: mms
+        src_port: 49153
+        mms.session.type: abort
+        mms.acse.type: abrt
+        mms.acse.reason: 1
+  - filter:
+      count: 2
+      match:
+        event_type: flow
+        app_proto: mms
+  - filter:
+      count: 0
+      match:
+        event_type: anomaly
+  - stats:
+      app_layer.tx.mms: 27
+      app_layer.error.mms.parser: 0

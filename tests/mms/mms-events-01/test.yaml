@@ -1,0 +1,118 @@
+requires:
+  min-version: 9
+
+args:
+  - -k none
+
+checks:
+  - filter:
+      count: 10
+      match:
+        event_type: mms
+  - filter:
+      count: 2
+      match:
+        event_type: mms
+        mms.service: read
+        mms.variables[0].vmd: TASE2_Version
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        alert.signature_id: 3
+  - filter:
+      count: 1
+      match:
+        event_type: mms
+        mms.invalid_data: "6300"
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        alert.signature_id: 4
+  - filter:
+      count: 1
+      match:
+        event_type: mms
+        mms.session.type: connect
+        mms.invalid_data: "0402dead"
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        alert.signature_id: 5
+  - filter:
+      count: 1
+      match:
+        event_type: mms
+        mms.invalid_data: "3003020100"
+  # A write without values.
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        alert.signature_id: 6
+  - filter:
+      count: 1
+      match:
+        event_type: mms
+        mms.invoke_id: 2
+        mms.service: write
+        not-has-key: mms.data
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        alert.signature_id: 2
+  - filter:
+      count: 1
+      match:
+        event_type: mms
+        mms.invalid_data: "09f080"
+  # The test's max-tsdu-size is 1024 octets.
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        alert.signature_id: 7
+  - filter:
+      count: 0
+      match:
+        event_type: mms
+        mms.invoke_id: 3
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        alert.signature_id: 1
+  - filter:
+      count: 1
+      match:
+        event_type: mms
+        mms.invalid_data: "474554202f20485454502f312e310d0a"
+  - filter:
+      count: 0
+      match:
+        event_type: alert
+        alert.signature_id: 8
+  - filter:
+      count: 1
+      match:
+        event_type: flow
+        src_port: 49154
+        app_proto: mms
+  # S7comm uses TPKT and COTP too, but is not MMS.
+  - filter:
+      count: 1
+      match:
+        event_type: flow
+        src_port: 49155
+        app_proto: failed
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        alert.signature_id: 9
+        src_port: 49155
+  - stats:
+      app_layer.tx.mms: 9

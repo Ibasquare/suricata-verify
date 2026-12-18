@@ -1,0 +1,173 @@
+requires:
+  min-version: 9
+
+args:
+  - -k none
+
+checks:
+  - filter:
+      count: 105
+      match:
+        event_type: mms
+  - filter:
+      count: 7
+      match:
+        event_type: mms
+        dest_port: 102
+        mms.cotp.type: cr
+        mms.cotp.class: 0
+        mms.cotp.called_tsap: "0001"
+        mms.cotp.tpdu_size: 8192
+  - filter:
+      count: 7
+      match:
+        event_type: mms
+        src_port: 102
+        mms.cotp.type: cc
+  - filter:
+      count: 7
+      match:
+        event_type: mms
+        mms.session.type: connect
+        mms.presentation.called_selector: "00000001"
+        mms.acse.type: aarq
+        mms.acse.application_context: "1.0.9506.2.3"
+        mms.acse.called_ap_title: "1.1.1.999.1"
+        mms.acse.calling_ap_title: "1.1.1.999"
+        mms.acse.authentication: false
+        mms.pdu_type: initiate_request
+        mms.initiate.local_detail: 65000
+        mms.initiate.version: 1
+  - filter:
+      count: 7
+      match:
+        event_type: mms
+        mms.session.type: accept
+        mms.acse.type: aare
+        mms.acse.result: accepted
+        mms.pdu_type: initiate_response
+  # Direct control with normal security, then select before operate.
+  - filter:
+      count: 1
+      match:
+        event_type: mms
+        src_port: 60920
+        mms.pdu_type: confirmed_request
+        mms.invoke_id: 3
+        mms.service: write
+        mms.variables[0].domain: simpleIOGenericIO
+        mms.variables[0].item: "GGIO1$CO$SPCSO1$Oper"
+        mms.data[0].structure[0].boolean: true
+        mms.data[0].structure[3].utc_time: "2026-12-18T13:46:43.018999+0000"
+        mms.application: iec61850
+  - filter:
+      count: 8
+      match:
+        event_type: mms
+        dest_port: 102
+        mms.service: write
+        mms.variables.__len: 1
+  - filter:
+      count: 1
+      match:
+        event_type: mms
+        dest_port: 60920
+        mms.invoke_id: 7
+        mms.service: read
+        mms.results[0].visible_string: "simpleIOGenericIO/GGIO1$CO$SPCSO2"
+  - filter:
+      count: 9
+      match:
+        event_type: mms
+        src_port: 102
+        mms.write_results[0]: success
+  # The negative CommandTermination of SPCSO9.
+  - filter:
+      count: 1
+      match:
+        event_type: mms
+        mms.service: information_report
+        mms.variables[0].vmd: LastApplError
+        mms.variables[1].item: "GGIO1$CO$SPCSO9$Oper"
+  # Reports of a buffered report control block.
+  - filter:
+      count: 2
+      match:
+        event_type: mms
+        src_port: 102
+        mms.pdu_type: unconfirmed
+        mms.service: information_report
+        mms.variable_lists[0].vmd: RPT
+        mms.results[0].visible_string: Events1
+  - filter:
+      count: 1
+      match:
+        event_type: mms
+        mms.service: get_named_variable_list_attributes
+        mms.variables.__len: 4
+        mms.variables[0].item: "GGIO1$ST$SPCSO1$stVal"
+  - filter:
+      count: 1
+      match:
+        event_type: mms
+        mms.service: identify
+        mms.vendor: libiec61850.com
+        mms.model: LIBIEC61850
+        mms.revision: "1.6.1"
+  - filter:
+      count: 1
+      match:
+        event_type: mms
+        mms.service: get_name_list
+        mms.object_class: domain
+        mms.object_scope: vmd
+  - filter:
+      count: 1
+      match:
+        event_type: mms
+        mms.service: get_name_list
+        mms.identifiers[0]: simpleIOGenericIO
+        mms.more_follows: false
+  - filter:
+      count: 2
+      match:
+        event_type: mms
+        src_port: 102
+        mms.service: file_directory
+        mms.file_names[0]: test
+  - filter:
+      count: 1
+      match:
+        event_type: mms
+        mms.service: file_open
+        mms.file_names[0]: test
+  - filter:
+      count: 1
+      match:
+        event_type: mms
+        mms.service: file_delete
+        mms.file_names[0]: NOT_THERE.cfg
+  - filter:
+      count: 2
+      match:
+        event_type: mms
+        mms.pdu_type: confirmed_error
+        mms.error.class: file
+        mms.error.code: 7
+  - filter:
+      count: 54
+      match:
+        event_type: mms
+        mms.application: iec61850
+  - filter:
+      count: 7
+      match:
+        event_type: flow
+        app_proto: mms
+  - filter:
+      count: 0
+      match:
+        event_type: anomaly
+  - stats:
+      app_layer.tx.mms: 105
+      app_layer.error.mms.parser: 0

@@ -1,0 +1,8 @@
+alert mms any any -> any any (msg:"TASE.2 association"; mms.application:tase2; mms.confirmed_service:read; mms.pdu_type:confirmed_request; sid:1;)
+alert mms any any -> any any (msg:"bilateral table"; mms.domain; content:"BT_CC_A"; bsize:7; mms.pdu_type:confirmed_request; sid:2;)
+alert mms any any -> any any (msg:"transfer set report"; mms.unconfirmed_service:information_report; mms.name; content:"Transfer_Set_Name"; bsize:17; sid:3;)
+alert mms any any -> any any (msg:"data set defined"; mms.confirmed_service:define_named_variable_list; mms.pdu_type:confirmed_request; mms.name; content:"DS_"; startswith; sid:4;)
+alert mms any any -> any any (msg:"invoke above 4"; mms.invoke_id:>4; mms.pdu_type:confirmed_request; sid:5;)
+alert mms any any -> any any (msg:"conclude"; mms.pdu_type:conclude_request; sid:6;)
+alert mms any any -> any any (msg:"IEC 61850"; mms.application:iec61850; sid:7;)
+alert mms any any -> any any (msg:"name list"; mms.confirmed_service:get_name_list; mms.domain; content:"BT_"; sid:8;)

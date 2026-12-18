@@ -1,0 +1,80 @@
+requires:
+  min-version: 9
+
+pcap: ../mms-libiec61850-01/input.pcap
+
+args:
+  - -k none --set app-layer.protocols.mms.enabled=yes
+
+checks:
+  - filter:
+      count: 5
+      match:
+        event_type: alert
+        alert.signature_id: 1
+  - filter:
+      count: 7
+      match:
+        event_type: alert
+        alert.signature_id: 2
+  - filter:
+      count: 7
+      match:
+        event_type: alert
+        alert.signature_id: 3
+  - filter:
+      count: 5
+      match:
+        event_type: alert
+        alert.signature_id: 4
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        alert.signature_id: 5
+        src_port: 60920
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        alert.signature_id: 8
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        alert.signature_id: 9
+  - filter:
+      count: 7
+      match:
+        event_type: alert
+        alert.signature_id: 11
+  - filter:
+      count: 10
+      match:
+        event_type: alert
+        alert.signature_id: 6
+  - filter:
+      count: 9
+      match:
+        event_type: alert
+        alert.signature_id: 7
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        alert.signature_id: 10
+  - filter:
+      count: 105
+      match:
+        event_type: alert
+        alert.signature_id: 12
+  - filter:
+      count: 0
+      match:
+        event_type: alert
+        alert.signature_id: 13
+  - filter:
+      count: 2
+      match:
+        event_type: alert
+        alert.signature_id: 14

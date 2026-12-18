@@ -1,0 +1,1 @@
+alert ether any any -> any any (msg:"SV stream not in the list"; sv.svid; dataset:isnotset,sv-svid,type string,load svid.lst; sid:1;)

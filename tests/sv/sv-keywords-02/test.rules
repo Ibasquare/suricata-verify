@@ -1,0 +1,4 @@
+# A known stream sent from another source address.
+alert ether any any -> any any (msg:"SV stream from an unexpected address"; sv.svid; content:"MU01"; bsize:4; ether.hdr; content:!"|02 30 a7 00 00 02|"; offset:6; depth:6; sid:1;)
+# A known stream with another configuration revision.
+alert ether any any -> any any (msg:"SV unexpected configuration revision"; sv.svid; content:"MU01"; bsize:4; sv.confrev:!1; sid:2;)

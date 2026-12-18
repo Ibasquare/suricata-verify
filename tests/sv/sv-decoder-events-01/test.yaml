@@ -1,0 +1,68 @@
+requires:
+  min-version: 9
+
+args:
+  - -k none
+
+checks:
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        pcap_cnt: 1
+        alert.signature_id: 1
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        pcap_cnt: 2
+        alert.signature_id: 2
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        pcap_cnt: 3
+        alert.signature_id: 2
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        pcap_cnt: 4
+        alert.signature_id: 3
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        pcap_cnt: 5
+        alert.signature_id: 4
+  - filter:
+      count: 5
+      match:
+        event_type: alert
+  # The packets with a valid header are logged, the ASDUs up to the
+  # first that is not valid.
+  - filter:
+      count: 3
+      match:
+        event_type: sv
+  - filter:
+      count: 1
+      match:
+        event_type: sv
+        pcap_cnt: 4
+        sv.num_asdu: 1
+        sv.asdu.__len: 0
+  - filter:
+      count: 1
+      match:
+        event_type: sv
+        pcap_cnt: 5
+        sv.num_asdu: 2
+        sv.asdu.__len: 1
+  - stats:
+      decoder.sv: 6
+      decoder.invalid: 4
+      decoder.event.sv.pkt_too_small: 1
+      decoder.event.sv.invalid_length: 2
+      decoder.event.sv.invalid_pdu: 1
+      decoder.event.sv.asdu_count_mismatch: 1

@@ -1,0 +1,4 @@
+alert pkthdr any any -> any any (msg:"SV packet too small"; decode-event:sv.pkt_too_small; sid:1;)
+alert pkthdr any any -> any any (msg:"SV invalid length"; decode-event:sv.invalid_length; sid:2;)
+alert pkthdr any any -> any any (msg:"SV invalid PDU"; decode-event:sv.invalid_pdu; sid:3;)
+alert pkthdr any any -> any any (msg:"SV ASDU count mismatch"; decode-event:sv.asdu_count_mismatch; sid:4;)

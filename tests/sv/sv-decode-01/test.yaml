@@ -1,0 +1,16 @@
+requires:
+  min-version: 9
+
+pcap: ../sv-eve-01/input.pcap
+
+args:
+  - -k none
+
+checks:
+  - stats:
+      decoder.ethernet: 6
+      decoder.vlan: 5
+      decoder.sv: 6
+      decoder.unknown_ethertype: 0
+      decoder.invalid: 0
+      decoder.event.sv.asdu_count_mismatch: 0

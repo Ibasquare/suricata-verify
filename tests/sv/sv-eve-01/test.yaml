@@ -1,0 +1,103 @@
+requires:
+  min-version: 9
+
+args:
+  - -k none
+
+checks:
+  - filter:
+      count: 6
+      match:
+        event_type: sv
+  - filter:
+      count: 1
+      match:
+        event_type: sv
+        pcap_cnt: 1
+        sv.src_mac: 02:30:a7:00:00:02
+        sv.dest_mac: 01:0c:cd:04:00:01
+        sv.appid: 16384
+        sv.length: 102
+        sv.header_simulation: false
+        sv.reserved1: 0
+        sv.reserved2: 0
+        sv.num_asdu: 1
+        sv.asdu.__len: 1
+        sv.asdu[0].svid: MU01
+        sv.asdu[0].smpcnt: 0
+        sv.asdu[0].confrev: 1
+        sv.asdu[0].smpsynch: 2
+        sv.asdu[0].samples.__len: 8
+        sv.asdu[0].samples[0].value: 1000
+        sv.asdu[0].samples[1].value: -500
+        sv.asdu[0].samples[4].value: 23000
+        sv.asdu[0].samples[5].value: -11500
+        sv.asdu[0].samples[7].value: 0
+  - filter:
+      count: 1
+      match:
+        event_type: sv
+        pcap_cnt: 1
+        not-has-key: sv.asdu[0].datset
+  - filter:
+      count: 1
+      match:
+        event_type: sv
+        pcap_cnt: 1
+        not-has-key: sv.asdu[0].samples[0].quality
+  - filter:
+      count: 1
+      match:
+        event_type: sv
+        pcap_cnt: 4
+        sv.length: 191
+        sv.num_asdu: 2
+        sv.asdu.__len: 2
+        sv.asdu[0].smpcnt: 3
+        sv.asdu[1].smpcnt: 4
+        sv.asdu[1].samples[0].value: 1004
+  - filter:
+      count: 1
+      match:
+        event_type: sv
+        pcap_cnt: 5
+        sv.appid: 16385
+        sv.header_simulation: true
+        sv.reserved1: 32768
+        sv.asdu[0].svid: MU02
+        sv.asdu[0].datset: MU02LD/LLN0$PhsMeas1
+        sv.asdu[0].smpcnt: 3999
+        sv.asdu[0].confrev: 7
+        sv.asdu[0].refrtm: "2026-12-17T10:00:00.250000+0000"
+        sv.asdu[0].smpsynch: 1
+        sv.asdu[0].smprate: 80
+        sv.asdu[0].smpmod: 0
+        sv.asdu[0].gmidentity: "00:1b:19:ff:fe:00:00:01"
+        sv.asdu[0].samples[0].value: 1
+        sv.asdu[0].samples[1].value: -2
+        sv.asdu[0].samples[1].validity: invalid
+        sv.asdu[0].samples[1].quality[0]: test
+        sv.asdu[0].samples[2].validity: questionable
+        sv.asdu[0].samples[2].quality[0]: old_data
+        sv.asdu[0].samples[2].quality[1]: substituted
+  - filter:
+      count: 1
+      match:
+        event_type: sv
+        pcap_cnt: 5
+        not-has-key: sv.asdu[0].samples[0].validity
+  - filter:
+      count: 1
+      match:
+        event_type: sv
+        pcap_cnt: 6
+        sv.appid: 16386
+        sv.asdu[0].svid: MU03
+        sv.asdu[0].smpcnt: 7
+        sv.asdu[0].data: "010203"
+  - filter:
+      count: 1
+      match:
+        event_type: sv
+        pcap_cnt: 6
+        not-has-key: sv.asdu[0].smpsynch

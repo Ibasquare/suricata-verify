@@ -1,0 +1,6 @@
+alert iec104 any any -> any any (msg:"invalid APDU start"; app-layer-event:iec104.invalid_apdu_start; sid:1;)
+alert iec104 any any -> any any (msg:"invalid APDU length"; app-layer-event:iec104.invalid_apdu_length; sid:2;)
+alert iec104 any any -> any any (msg:"invalid control field"; app-layer-event:iec104.invalid_control_field; sid:3;)
+alert iec104 any any -> any any (msg:"malformed ASDU"; app-layer-event:iec104.malformed_asdu; sid:4;)
+alert iec104 any any -> any any (msg:"unknown type identification"; app-layer-event:iec104.unknown_type_id; sid:5;)
+alert iec104 any any -> any any (msg:"too many transactions"; app-layer-event:iec104.too_many_transactions; sid:6;)

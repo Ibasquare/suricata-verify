@@ -1,0 +1,4 @@
+alert iec104 any any -> any 2404 (msg:"float set-point activation ASDU"; frame:iec104.asdu; content:"|32 01 06 00|"; startswith; sid:1;)
+alert iec104 any any -> any any (msg:"TESTFR act APDU"; frame:iec104.apdu; content:"|68 04 43 00 00 00|"; startswith; bsize:6; sid:2;)
+alert iec104 any any -> any any (msg:"APDU with an ASDU"; frame:iec104.apdu; bsize:>6; sid:3;)
+alert iec104 any any -> any any (msg:"ASDU of a sequence"; frame:iec104.asdu; content:"|01 84|"; startswith; sid:4;)

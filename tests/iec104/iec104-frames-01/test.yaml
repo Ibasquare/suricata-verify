@@ -1,0 +1,33 @@
+requires:
+  min-version: 9
+
+pcap: ../iec104-eve-01/input.pcap
+
+args:
+  - -k none --set app-layer.protocols.iec104.enabled=yes
+
+checks:
+  # The set-point APDU is split over two TCP segments.
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        alert.signature_id: 1
+        src_port: 40404
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        alert.signature_id: 2
+        src_port: 40404
+  - filter:
+      count: 19
+      match:
+        event_type: alert
+        alert.signature_id: 3
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        alert.signature_id: 4
+        src_port: 2404

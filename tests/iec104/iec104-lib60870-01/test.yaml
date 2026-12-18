@@ -1,0 +1,93 @@
+requires:
+  min-version: 9
+
+args:
+  - -k none
+
+checks:
+  - filter:
+      count: 23
+      match:
+        event_type: iec104
+  - filter:
+      count: 1
+      match:
+        event_type: iec104
+        src_port: 37990
+        iec104.apci.function: startdt_act
+  - filter:
+      count: 10
+      match:
+        event_type: iec104
+        src_port: 2404
+        iec104.asdu.type: M_ME_NB_1
+        iec104.asdu.cause: periodic
+        iec104.asdu.objects[0].ioa: 110
+  - filter:
+      count: 1
+      match:
+        event_type: iec104
+        iec104.asdu.type: M_ME_NB_1
+        iec104.asdu.cause: interrogated_by_station
+        iec104.asdu.num_objects: 3
+        iec104.asdu.objects[0].ioa: 100
+        iec104.asdu.objects[0].scaled: -1
+        iec104.asdu.objects[1].ioa: 101
+        iec104.asdu.objects[1].scaled: 23
+  - filter:
+      count: 1
+      match:
+        event_type: iec104
+        iec104.asdu.type: M_SP_NA_1
+        iec104.asdu.sq: false
+        iec104.asdu.objects[0].ioa: 104
+        iec104.asdu.objects[0].sp: true
+        iec104.asdu.objects[1].ioa: 105
+        iec104.asdu.objects[1].sp: false
+  - filter:
+      count: 1
+      match:
+        event_type: iec104
+        iec104.asdu.type: M_SP_NA_1
+        iec104.asdu.sq: true
+        iec104.asdu.num_objects: 8
+        iec104.asdu.objects.__len: 8
+        iec104.asdu.objects[0].ioa: 300
+        iec104.asdu.objects[7].ioa: 307
+        iec104.asdu.objects[7].sp: false
+  - filter:
+      count: 1
+      match:
+        event_type: iec104
+        iec104.asdu.type: M_BO_NA_1
+        iec104.asdu.objects[0].ioa: 500
+        iec104.asdu.objects[0].bitstring: 43690
+  - filter:
+      count: 3
+      match:
+        event_type: iec104
+        iec104.asdu.type: C_IC_NA_1
+        iec104.asdu.originator: 3
+        iec104.asdu.objects[0].qoi: 20
+  - filter:
+      count: 1
+      match:
+        event_type: iec104
+        src_port: 37990
+        iec104.asdu.type: C_TS_TA_1
+        iec104.asdu.cause: activation
+        iec104.asdu.objects[0].tsc: 18744
+        iec104.asdu.objects[0].time: "2026-12-18T10:44:04.246"
+  - filter:
+      count: 2
+      match:
+        event_type: iec104
+        src_port: 37990
+        iec104.apci.type: s
+  - filter:
+      count: 0
+      match:
+        event_type: anomaly
+  - stats:
+      app_layer.tx.iec104: 23
+      app_layer.error.iec104.parser: 0

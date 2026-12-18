@@ -1,0 +1,86 @@
+requires:
+  min-version: 9
+
+args:
+  - -k none
+
+checks:
+  - filter:
+      count: 7
+      match:
+        event_type: iec104
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        alert.signature_id: 5
+  - filter:
+      count: 1
+      match:
+        event_type: iec104
+        iec104.asdu.type_id: 200
+        not-has-key: iec104.asdu.type
+        iec104.asdu.data: "01000001"
+  # The ASDU announces two objects but holds one.
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        alert.signature_id: 4
+  - filter:
+      count: 1
+      match:
+        event_type: iec104
+        iec104.asdu.type: C_SC_NA_1
+        iec104.asdu.num_objects: 2
+        iec104.asdu.objects.__len: 1
+        iec104.asdu.objects[0].ioa: 5000
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        alert.signature_id: 3
+  - filter:
+      count: 1
+      match:
+        event_type: iec104
+        iec104.apci.type: u
+        iec104.apci.control: 15
+        not-has-key: iec104.apci.function
+  # A length octet of 254, one more than allowed, still parsed.
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        alert.signature_id: 2
+  - filter:
+      count: 1
+      match:
+        event_type: iec104
+        iec104.length: 254
+        iec104.asdu.num_objects: 61
+        iec104.asdu.objects.__len: 61
+  # Then HTTP on the same connection: the parser gives up.
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        alert.signature_id: 1
+  - filter:
+      count: 1
+      match:
+        event_type: iec104
+        src_port: 40405
+        iec104.invalid_data: "474554202f20485454502f312e310d0a"
+  - filter:
+      count: 0
+      match:
+        event_type: alert
+        alert.signature_id: 6
+  - filter:
+      count: 5
+      match:
+        event_type: anomaly
+        anomaly.app_proto: iec104
+  - stats:
+      app_layer.error.iec104.parser: 1

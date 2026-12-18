@@ -1,0 +1,218 @@
+requires:
+  min-version: 9
+
+args:
+  - -k none
+
+checks:
+  - filter:
+      count: 27
+      match:
+        event_type: iec104
+  - filter:
+      count: 1
+      match:
+        event_type: iec104
+        src_ip: 10.0.0.1
+        src_port: 40404
+        dest_port: 2404
+        iec104.length: 4
+        iec104.apci.type: u
+        iec104.apci.function: startdt_act
+  - filter:
+      count: 1
+      match:
+        event_type: iec104
+        src_ip: 10.0.0.2
+        src_port: 2404
+        iec104.apci.function: startdt_con
+  # Station interrogation, from the controlling station.
+  - filter:
+      count: 1
+      match:
+        event_type: iec104
+        src_port: 40404
+        iec104.length: 14
+        iec104.apci.send_seq: 0
+        iec104.apci.recv_seq: 0
+        iec104.asdu.type_id: 100
+        iec104.asdu.type: C_IC_NA_1
+        iec104.asdu.sq: false
+        iec104.asdu.num_objects: 1
+        iec104.asdu.cot: 6
+        iec104.asdu.cause: activation
+        iec104.asdu.test: false
+        iec104.asdu.negative: false
+        iec104.asdu.originator: 0
+        iec104.asdu.common_address: 1
+        iec104.asdu.objects[0].ioa: 0
+        iec104.asdu.objects[0].qoi: 20
+  # A sequence of single points: the addresses follow the first one.
+  - filter:
+      count: 1
+      match:
+        event_type: iec104
+        src_port: 2404
+        iec104.asdu.type: M_SP_NA_1
+        iec104.asdu.sq: true
+        iec104.asdu.num_objects: 4
+        iec104.asdu.cause: interrogated_by_station
+        iec104.asdu.objects.__len: 4
+        iec104.asdu.objects[0].ioa: 100
+        iec104.asdu.objects[0].sp: true
+        iec104.asdu.objects[1].ioa: 101
+        iec104.asdu.objects[1].sp: false
+        iec104.asdu.objects[3].ioa: 103
+        iec104.asdu.objects[3].quality[0]: blocked
+        iec104.asdu.objects[3].quality[1]: invalid
+  - filter:
+      count: 1
+      match:
+        event_type: iec104
+        iec104.asdu.type: M_DP_TB_1
+        iec104.asdu.objects[0].ioa: 200
+        iec104.asdu.objects[0].dp: "on"
+        iec104.asdu.objects[0].time: "2026-12-17T10:00:01.250"
+  - filter:
+      count: 1
+      match:
+        event_type: iec104
+        iec104.asdu.type: M_ME_NC_1
+        iec104.asdu.num_objects: 2
+        iec104.asdu.objects[0].ioa: 300
+        iec104.asdu.objects[0].float: 49.98
+        not-has-key: iec104.asdu.objects[0].quality
+        iec104.asdu.objects[1].ioa: 301
+        iec104.asdu.objects[1].float: 231.5
+        iec104.asdu.objects[1].quality[0]: not_topical
+        iec104.asdu.objects[1].quality[1]: invalid
+  - filter:
+      count: 1
+      match:
+        event_type: iec104
+        iec104.asdu.type: M_IT_NA_1
+        iec104.asdu.objects[0].ioa: 400
+        iec104.asdu.objects[0].counter: 123456
+        iec104.asdu.objects[0].counter_seq: 4
+  - filter:
+      count: 2
+      match:
+        event_type: iec104
+        iec104.asdu.cause: activation_termination
+  - filter:
+      count: 1
+      match:
+        event_type: iec104
+        src_port: 40404
+        iec104.length: 4
+        iec104.apci.type: s
+        iec104.apci.recv_seq: 6
+        not-has-key: iec104.apci.send_seq
+  # Select-before-operate of a single command.
+  - filter:
+      count: 1
+      match:
+        event_type: iec104
+        src_port: 40404
+        iec104.apci.send_seq: 1
+        iec104.apci.recv_seq: 6
+        iec104.asdu.type: C_SC_NA_1
+        iec104.asdu.cause: activation
+        iec104.asdu.originator: 3
+        iec104.asdu.objects[0].ioa: 5000
+        iec104.asdu.objects[0].sc: true
+        iec104.asdu.objects[0].qu: 0
+        iec104.asdu.objects[0].select: true
+  - filter:
+      count: 1
+      match:
+        event_type: iec104
+        src_port: 40404
+        iec104.asdu.type: C_SC_NA_1
+        iec104.asdu.cause: activation
+        iec104.asdu.objects[0].select: false
+  - filter:
+      count: 2
+      match:
+        event_type: iec104
+        src_port: 2404
+        iec104.asdu.type: C_SC_NA_1
+        iec104.asdu.cause: activation_con
+        iec104.asdu.negative: false
+  # A double command with time, refused by the controlled station.
+  - filter:
+      count: 1
+      match:
+        event_type: iec104
+        src_port: 2404
+        iec104.asdu.type: C_DC_TA_1
+        iec104.asdu.cause: activation_con
+        iec104.asdu.negative: true
+        iec104.asdu.objects[0].ioa: 6000
+        iec104.asdu.objects[0].dc: "off"
+        iec104.asdu.objects[0].time: "2026-12-17T10:00:05.000"
+  # A set-point command whose APDU is split over two TCP segments.
+  - filter:
+      count: 1
+      match:
+        event_type: iec104
+        src_port: 40404
+        iec104.length: 18
+        iec104.asdu.type: C_SE_NC_1
+        iec104.asdu.objects[0].ioa: 7000
+        iec104.asdu.objects[0].float: 0.5
+        iec104.asdu.objects[0].ql: 0
+        iec104.asdu.objects[0].select: false
+  - filter:
+      count: 2
+      match:
+        event_type: iec104
+        iec104.asdu.type: C_CS_NA_1
+        iec104.asdu.objects[0].time: "2026-12-17T10:00:08.000"
+  - filter:
+      count: 1
+      match:
+        event_type: iec104
+        iec104.asdu.type: M_ME_TF_1
+        iec104.asdu.cause: spontaneous
+        iec104.asdu.test: true
+        iec104.asdu.objects[0].ioa: 302
+        iec104.asdu.objects[0].float: 50.01
+        iec104.asdu.objects[0].time: "2026-12-17T10:00:09.500"
+  - filter:
+      count: 1
+      match:
+        event_type: iec104
+        src_port: 40404
+        iec104.apci.function: testfr_act
+  - filter:
+      count: 1
+      match:
+        event_type: iec104
+        src_port: 2404
+        iec104.apci.function: testfr_con
+  - filter:
+      count: 1
+      match:
+        event_type: iec104
+        src_port: 40404
+        iec104.apci.function: stopdt_act
+  - filter:
+      count: 1
+      match:
+        event_type: iec104
+        src_port: 2404
+        iec104.apci.function: stopdt_con
+  - filter:
+      count: 1
+      match:
+        event_type: flow
+        app_proto: iec104
+  - filter:
+      count: 0
+      match:
+        event_type: anomaly
+  - stats:
+      app_layer.flow.iec104: 1
+      app_layer.tx.iec104: 27
+      app_layer.error.iec104.parser: 0

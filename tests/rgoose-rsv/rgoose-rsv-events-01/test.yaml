@@ -1,0 +1,139 @@
+requires:
+  min-version: 9
+
+args:
+  - -k none
+
+checks:
+  - filter:
+      count: 8
+      match:
+        event_type: rgoose
+        src_port: 61000
+  - filter:
+      count: 2
+      match:
+        event_type: rsv
+        src_port: 61001
+  - filter:
+      count: 1
+      match:
+        event_type: rgoose
+        pcap_cnt: 1
+        rgoose.payload_decoded: true
+        rgoose.apdus[0].stnum: 5
+  # A CLTP TPDU that is not unit data.
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        pcap_cnt: 2
+        alert.signature_id: 2248000
+  - filter:
+      count: 1
+      match:
+        event_type: rgoose
+        pcap_cnt: 2
+        rgoose.invalid_data: 0180a1188012000000930000000a0002
+        not-has-key: rgoose.spdu_id
+  # The common header tag is missing.
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        pcap_cnt: 3
+        alert.signature_id: 2248001
+  - filter:
+      count: 1
+      match:
+        event_type: rgoose
+        pcap_cnt: 3
+        rgoose.invalid_data: 0140a1188112000000930000000a0002
+  # The message ends inside the session header.
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        pcap_cnt: 4
+        alert.signature_id: 2248001
+  - filter:
+      count: 1
+      match:
+        event_type: rgoose
+        pcap_cnt: 4
+        rgoose.spdu_id: 161
+        rgoose.version: 2
+        not-has-key: rgoose.key_id
+  # A tunnelled SPDU on the R-GOOSE flow.
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        pcap_cnt: 5
+        alert.signature_id: 2248002
+  - filter:
+      count: 1
+      match:
+        event_type: rgoose
+        pcap_cnt: 5
+        rgoose.spdu_id: 160
+  # Version 3.
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        pcap_cnt: 6
+        alert.signature_id: 2248003
+  - filter:
+      count: 1
+      match:
+        event_type: rgoose
+        pcap_cnt: 6
+        rgoose.version: 3
+        not-has-key: rgoose.key_id
+  # A payload length larger than the message.
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        pcap_cnt: 7
+        alert.signature_id: 2248004
+  - filter:
+      count: 1
+      match:
+        event_type: rgoose
+        pcap_cnt: 7
+        rgoose.payload_length: 1000
+        rgoose.payload_decoded: false
+  # A clear payload that is not GOOSE.
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        pcap_cnt: 8
+        alert.signature_id: 2248005
+  - filter:
+      count: 1
+      match:
+        event_type: rgoose
+        pcap_cnt: 8
+        rgoose.iv_length: 0
+        rgoose.payload_decoded: false
+  # An R-GOOSE message on the R-SV flow.
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        pcap_cnt: 10
+        alert.signature_id: 2249002
+  - filter:
+      count: 1
+      match:
+        event_type: rsv
+        pcap_cnt: 10
+        rsv.spdu_id: 161
+  # No other event.
+  - filter:
+      count: 8
+      match:
+        event_type: alert

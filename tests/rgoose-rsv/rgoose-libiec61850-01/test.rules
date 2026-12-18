@@ -1,0 +1,4 @@
+alert rgoose any any -> any any (msg:"key 1"; rgoose.key_id:1; sid:1;)
+alert rgoose any any -> any any (msg:"trip gocbRef"; rgoose.gocbref; content:"$GO$gcbTrip"; endswith; sid:2;)
+alert rgoose any any -> any any (msg:"stNum 2"; rgoose.stnum:2; sid:3;)
+alert rgoose any any -> any any (msg:"APPID 0x3001"; rgoose.appid:0x3001; sid:4;)

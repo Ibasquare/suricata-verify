@@ -1,0 +1,4 @@
+alert rsv any any -> any any (msg:"key 1"; rsv.key_id:1; sid:1;)
+alert rsv any any -> any any (msg:"svID"; rsv.svid; content:"SUB1MU01/LLN0$MS$smv1"; bsize:21; sid:2;)
+alert rsv any any -> any any (msg:"smpCnt above 5"; rsv.smpcnt:>5; sid:3;)
+alert rsv any any -> any any (msg:"APPID 0x4001"; rsv.appid:0x4001; sid:4;)

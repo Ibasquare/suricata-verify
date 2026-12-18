@@ -1,0 +1,108 @@
+requires:
+  min-version: 9
+
+args:
+  - -k none
+
+checks:
+  - filter:
+      count: 19
+      match:
+        event_type: rgoose
+  # The publisher example of libiec61850: AES-128-GCM.
+  - filter:
+      count: 13
+      match:
+        event_type: rgoose
+        dest_ip: 230.0.10.11
+        rgoose.key_id: 1
+        rgoose.iv_length: 12
+        rgoose.payload_decoded: false
+  - filter:
+      count: 1
+      match:
+        event_type: rgoose
+        pcap_cnt: 1
+        rgoose.spdu_id: 161
+        rgoose.spdu_length: 202
+        rgoose.spdu_number: 0
+        rgoose.version: 2
+        rgoose.time_of_current_key: 0
+        rgoose.time_to_next_key: 0
+        rgoose.key_id: 1
+        rgoose.iv_length: 12
+        rgoose.payload_length: 182
+        rgoose.payload_decoded: false
+        rgoose.signature_length: 18
+        has-key: rgoose.spdu_id
+        not-has-key: rgoose.apdus
+  # The signed publisher: HMAC-SHA256-128, no encryption.
+  - filter:
+      count: 6
+      match:
+        event_type: rgoose
+        dest_ip: 230.0.10.12
+        rgoose.key_id: 7
+        rgoose.iv_length: 0
+        rgoose.payload_decoded: true
+        rgoose.apdus.__len: 1
+  - filter:
+      count: 1
+      match:
+        event_type: rgoose
+        pcap_cnt: 14
+        rgoose.spdu_length: 138
+        rgoose.spdu_number: 0
+        rgoose.payload_length: 118
+        rgoose.signature_length: 18
+        rgoose.apdus[0].type: goose
+        rgoose.apdus[0].header_simulation: false
+        rgoose.apdus[0].appid: 12289
+        rgoose.apdus[0].length: 114
+        rgoose.apdus[0].gocbref: SUB1PROT/LLN0$GO$gcbTrip
+        rgoose.apdus[0].time_allowed_to_live: 2000
+        rgoose.apdus[0].datset: SUB1PROT/LLN0$dsTrip
+        rgoose.apdus[0].goid: SUB1_TRIP
+        rgoose.apdus[0].stnum: 1
+        rgoose.apdus[0].sqnum: 0
+        rgoose.apdus[0].simulation: false
+        rgoose.apdus[0].confrev: 2
+        rgoose.apdus[0].num_dataset_entries: 3
+        rgoose.apdus[0].data[0].bit_string: "01"
+        rgoose.apdus[0].data[1].boolean: false
+  - filter:
+      count: 1
+      match:
+        event_type: rgoose
+        pcap_cnt: 17
+        rgoose.spdu_number: 3
+        rgoose.apdus[0].stnum: 2
+        rgoose.apdus[0].sqnum: 0
+        rgoose.apdus[0].data[0].bit_string: "10"
+        rgoose.apdus[0].data[1].boolean: true
+  - filter:
+      count: 13
+      match:
+        event_type: alert
+        alert.signature_id: 1
+  - filter:
+      count: 6
+      match:
+        event_type: alert
+        alert.signature_id: 2
+  - filter:
+      count: 3
+      match:
+        event_type: alert
+        alert.signature_id: 3
+  - filter:
+      count: 6
+      match:
+        event_type: alert
+        alert.signature_id: 4
+  - filter:
+      count: 1
+      match:
+        event_type: stats
+        stats.app_layer.flow.rgoose: 2
+        stats.app_layer.tx.rgoose: 19

@@ -1,0 +1,25 @@
+%YAML 1.1
+---
+app-layer:
+  protocols:
+    rgoose:
+      enabled: yes
+      detection-ports:
+        dp: 102
+    rsv:
+      enabled: yes
+      detection-ports:
+        dp: 102
+
+outputs:
+  - eve-log:
+      enabled: yes
+      filetype: regular
+      filename: eve.json
+      types:
+        - alert
+        - rgoose
+        - rsv
+        - stats:
+            totals: yes
+            threads: no
